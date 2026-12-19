@@ -4,6 +4,8 @@ services:
   mysql:
     image: mysql:8.0
     restart: unless-stopped
+    ports:
+      - "127.0.0.1:3306:3306"
     environment:
       MYSQL_DATABASE: ${HOTNEWS_DB_NAME:-news_crawler}
       MYSQL_USER: ${HOTNEWS_DB_USER:-hotnews}
@@ -25,6 +27,8 @@ services:
   redis:
     image: redis:7.4-alpine
     restart: unless-stopped
+    ports:
+      - "127.0.0.1:6379:6379"
     environment:
       REDIS_PASSWORD: ${HOTNEWS_REDIS_PASSWORD:-}
       TZ: Asia/Shanghai
